@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>titan Gym</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+
+
+
+
+<nav class="navbar">
+    <div class="logo">Titan Fitness</div>
+
+    <div class="menu-btn" onclick="toggleMenu()">
+        ☰
+    </div>
+
+    <ul class="nav-links" id="navLinks">
+    <li><a href="#">Home</a></li>
+  <li><a href="/login">Login</a></li>
+<li><a href="/register">Register</a></li>
+    <li><a href="/contact">Contact</a></li>
+    <li><a href="#" onclick="openPopup()">🤖 AI Coach</a></li>
+</ul>
+</nav>
+
+<section class="hero">
+
+    <video autoplay muted loop playsinline>
+        <source src="{{ url_for('static', filename='videos/gym.mp4') }}" type="video/mp4">
+    </video>
+
+    <div class="overlay"></div>
+
+    <div class="hero-content">
+
+        <h1>UNLEASH YOUR INNER HULK</h1>
+
+        <p>
+            Train Hard. Stay Strong. Become titan.
+        </p>
+
+       <button
+class="join-btn"
+onclick="window.location.href='/register'">
+
+JOIN NOW
+
+</button>
+
+
+<button
+class="join-btn"
+onclick="window.location.href='/login'">
+
+login NOW
+
+</button>
+
+
+
+    </div>
+
+</section>
+
+<section class="stats">
+
+    <div class="stat">
+        <h2>500+</h2>
+        <p>Members</p>
+    </div>
+
+    <div class="stat">
+        <h2>15+</h2>
+        <p>Trainers</p>
+    </div>
+
+    <div class="stat">
+        <h2>50+</h2>
+        <p>Machines</p>
+    </div>
+
+</section>
+
+
+
+<section class="why-section">
+
+    <h1>WHY CHOOSE Titan?</h1>
+
+    <div class="why-grid">
+
+        <div class="why-card">
+            <h2>🏋️</h2>
+            <p>Modern Equipment</p>
+        </div>
+
+        <div class="why-card">
+            <h2>👨‍🏫</h2>
+            <p>Certified Trainers</p>
+        </div>
+
+        <div class="why-card">
+            <h2>🥗</h2>
+            <p>Diet Guidance</p>
+        </div>
+
+        <div class="why-card">
+            <h2>🤖</h2>
+            <p>AI Fitness Coach</p>
+        </div>
+
+        <div class="why-card">
+            <h2>🚿</h2>
+            <p>Locker Facility</p>
+        </div>
+
+        <div class="why-card">
+            <h2>❄️</h2>
+            <p>Fully AC Gym</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="ai-banner">
+
+    <h1>🤖 AI FITNESS COACH</h1>
+
+    <p>
+        Get personalized workout plans,
+        diet advice, muscle building tips
+        and fat loss guidance instantly.
+    </p>
+
+    <a href="#" class="ai-btn" onclick="openPopup()">
+
+        TRY AI COACH
+    </a>
+
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="plans" id="plans">
+
+    <h2>Membership Plans</h2>
+
+    <div class="plans-container">
+
+        <div class="plan-card">
+
+            <h3>Basic</h3>
+
+            <h1>₹1299</h1>
+
+            <p>Per Month</p>
+
+            <ul>
+                <li>✔ Gym Access</li>
+                <li>✔ Cardio Area</li>
+                <li>✔ Locker Facility</li>
+            </ul>
+
+            <button onclick="window.location.href='/register'">
+Join Now
+</button>
+
+        </div>
+
+        <div class="plan-card premium">
+
+            <span class="badge">POPULAR</span>
+
+            <h3>Premium</h3>
+
+            <h1>₹2599</h1>
+
+            <p>3 Months</p>
+
+            <ul>
+                <li>✔ All Basic Features</li>
+                <li>✔ Personal Guidance</li>
+                <li>✔ Diet Support</li>
+            </ul>
+
+            <button onclick="window.location.href='/register'">
+Join Now
+</button>
+
+        </div>
+
+        <div class="plan-card">
+
+            <h3>Elite</h3>
+
+            <h1>₹9999</h1>
+
+            <p>Yearly</p>
+
+            <ul>
+                <li>✔ Unlimited Access</li>
+                <li>✔ Personal Trainer</li>
+                <li>✔ Diet Plan</li>
+                <li>✔ Priority Support</li>
+            </ul>
+
+           <button onclick="window.location.href='/register'">
+Join Now
+</button>
+        </div>
+
+        </div>
+
+
+
+        <section class="contact-section">
+
+    <h1>📍 VISIT Titan Fitness</h1>
+
+    <div class="contact-container">
+
+        <div class="contact-card">
+
+            <h2>🏋️ Titan Fitness Gym</h2>
+
+            <p>
+                nagrajpet Upper Floor<br>
+                Tharun Scientific Area<br>
+                Kadapa, Andhra Pradesh
+            </p>
+
+            <p>
+                📞 8639943613 ,7989114508
+            </p>
+
+            <a href="tel:8639943613" class="contact-btn">
+                Call Now
+            </a>
+
+            <a href="https://maps.google.com"
+               target="_blank"
+               class="contact-btn">
+                Get Directions
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+     
+</section>
+
+<a href="#" class="ai-floating-btn"
+onclick="openPopup()">
+🤖
+</a>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+
+
+
+
+<div id="loginPopup" class="popup">
+
+    <div class="popup-box">
+
+        <h2>🔒 Login Required</h2>
+
+        <p>
+            Please Login or Register to use
+            Apex Titan AI Coach.
+        </p>
+
+        <div class="popup-buttons">
+
+            <a href="/login" class="popup-btn">
+                Login
+            </a>
+
+            <a href="/register" class="popup-btn">
+                Register
+            </a>
+
+        </div>
+
+        <button class="close-btn" onclick="closePopup()">
+            Close
+        </button>
+
+    </div>
+
+</div>
+
+
+</body>
+
+</html>

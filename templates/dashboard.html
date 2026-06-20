@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:#050505;
+color:white;
+padding:25px;
+}
+
+.header{
+background:#111;
+padding:25px;
+border-radius:20px;
+border:1px solid #00ff66;
+margin-bottom:25px;
+}
+
+.header h1{
+color:#00ff66;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.card{
+background:#111;
+padding:25px;
+border-radius:20px;
+border:1px solid #222;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+box-shadow:0 0 20px rgba(0,255,102,.2);
+}
+
+.card h2{
+color:#00ff66;
+margin-bottom:10px;
+}
+
+.btn{
+display:inline-block;
+margin-top:15px;
+padding:10px 20px;
+background:#00ff66;
+color:black;
+text-decoration:none;
+border-radius:12px;
+font-weight:bold;
+}
+
+.profile-card{
+text-align:center;
+margin-bottom:30px;
+}
+
+.profile-card img{
+width:120px;
+height:120px;
+border-radius:50%;
+border:3px solid #00ff66;
+object-fit:cover;
+}
+
+.plan-status{
+    background:#111;
+    border:1px solid #00ff66;
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:20px;
+    text-align:center;
+}
+
+</style>
+
+
+</head>
+
+<body>
+
+<div class="header">
+
+<h1>
+Welcome {{ name }} 💪
+</h1>
+
+<p>
+Titan Fitness Member Dashboard
+</p>
+
+
+
+
+</div>
+
+
+
+<div class="grid">
+
+
+    {% if plan %}
+
+<div class="plan-status">
+    <h2>💎 Current Plan: {{ plan }}</h2>
+    <h3>📅 Expiry: {{ expiry }}</h3>
+</div>
+
+{% else %}
+
+<div class="plan-status">
+
+<h2>❌ No Active Membership</h2>
+
+<p>
+Please purchase a membership plan.
+</p>
+
+<a href="/membership" class="btn">
+Buy Membership
+</a>
+
+</div>
+
+{% endif %}
+
+
+
+
+
+<div class="card">
+
+<h2>💎 Membership</h2>
+
+<p>Current Plan: {{ plan }}</p>
+
+<p>Expiry: {{ expiry }}</p>
+
+<a href="/membership" class="btn">
+Upgrade Plan
+</a>
+
+</div>
+
+   
+
+
+<div class="card">
+<h2>🤖 AI Coach</h2>
+<p>Personal workout & diet guidance.</p>
+<a href="/ai-coach" class="btn">Open</a>
+</div>
+
+
+
+<div class="card">
+
+<h2>📊 BMI Calculator</h2>
+
+<input
+type="number"
+id="weight"
+placeholder="Weight (kg)"
+style="width:100%;padding:10px;margin:10px 0;">
+
+<input
+type="number"
+id="height"
+placeholder="Height (cm)"
+style="width:100%;padding:10px;margin:10px 0;">
+
+<button
+onclick="calculateBMI()"
+class="btn">
+
+Calculate
+</button>
+
+<p id="bmi-result"
+style="margin-top:15px;"></p>
+
+</div>
+
+<div class="card">
+
+<h2>📅 Attendance</h2>
+
+<p>
+Mark today's attendance
+</p>
+
+<a href="/mark-attendance"
+class="btn">
+Mark Attendance
+</a>
+
+</div>
+<div class="card">
+<h2>⚙ Profile</h2>
+<p>Manage your account.</p>
+<h3>{{ name }}</h3>
+<p>Current Plan: {{ plan }}</p>
+
+<a href="/logout" class="btn">
+Logout
+</a>
+</div>
+
+
+
+
+
+
+<div class="card">
+<h2>🚪 Logout</h2>
+<a href="/logout" class="btn">Logout</a>
+</div>
+
+</div>
+
+
+<script>
+
+let expiry =
+new Date("2027-01-01");
+
+function updateCountdown(){
+
+let now = new Date();
+
+let diff =
+expiry - now;
+
+let days =
+Math.floor(
+diff/(1000*60*60*24)
+);
+
+document
+.getElementById("countdown")
+.innerHTML =
+days + " Days Left";
+
+}
+
+updateCountdown();
+
+</script>
+
+
+
+
+<script>
+
+function calculateBMI(){
+
+let weight =
+parseFloat(
+document.getElementById("weight").value
+);
+
+let height =
+parseFloat(
+document.getElementById("height").value
+);
+
+if(!weight || !height){
+
+document.getElementById("bmi-result")
+.innerHTML =
+"⚠ Enter weight and height";
+
+return;
+}
+
+height = height / 100;
+
+let bmi =
+weight / (height * height);
+
+let status = "";
+
+if(bmi < 18.5){
+
+status = "🔵 Underweight";
+
+}
+else if(bmi < 25){
+
+status = "🟢 Normal";
+
+}
+else if(bmi < 30){
+
+status = "🟠 Overweight";
+
+}
+else{
+
+status = "🔴 Obese";
+
+}
+
+document.getElementById("bmi-result")
+.innerHTML =
+
+`BMI: ${bmi.toFixed(1)}<br>${status}`;
+
+}
+
+</script>
+
+
+
+
+</body>
+</html>

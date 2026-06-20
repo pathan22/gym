@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard</title>
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:#050505;
+color:white;
+padding:20px;
+}
+
+h1{
+color:#00ff66;
+text-align:center;
+margin-bottom:30px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:
+repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.card{
+background:#111;
+padding:25px;
+border-radius:20px;
+border:1px solid #00ff66;
+text-align:center;
+}
+
+.card h2{
+font-size:40px;
+color:#00ff66;
+margin-bottom:10px;
+}
+
+.card p{
+font-size:18px;
+}
+
+
+table{
+width:100%;
+margin-top:20px;
+border-collapse:collapse;
+background:#111;
+}
+
+th,td{
+padding:15px;
+border:1px solid #222;
+text-align:left;
+}
+
+th{
+background:#00ff66;
+color:black;
+}
+
+tr:hover{
+background:#1a1a1a;
+}
+
+
+
+a.plan-btn{
+background:#00ff66;
+color:black;
+padding:6px 10px;
+border-radius:8px;
+text-decoration:none;
+margin:2px;
+display:inline-block;
+font-weight:bold;
+}
+
+a.plan-btn:hover{
+opacity:0.8;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>👑 Titan Fitness Admin Panel</h1>
+
+<div class="grid">
+
+<div class="card">
+<h2>{{ total_users }}</h2>
+<p>Total Members</p>
+</div>
+
+<div class="card">
+<h2>{{ total_attendance }}</h2>
+<p>Total Attendance</p>
+</div>
+
+<div class="card">
+<h2>{{ premium_users }}</h2>
+<p>Premium Members</p>
+</div>
+
+
+<div class="card">
+<h2>{{ basic_users }}</h2>
+<p>Basic Members</p>
+</div>
+
+<div class="card">
+<h2>{{ elite_users }}</h2>
+<p>Elite Members</p>
+</div>
+
+<div class="card">
+<h2>{{ expired_users }}</h2>
+<p>Expired Members</p>
+</div>
+
+
+
+</div>
+
+
+<h2 style="margin-top:40px;color:#00ff66;">
+Members List
+</h2>
+
+
+<h2>Pending Payments</h2>
+
+<table>
+
+<tr>
+<th>User</th>
+<th>Plan</th>
+<th>Screenshot</th>
+<th>Action</th>
+</tr>
+
+{% for p in payments %}
+
+<tr>
+
+<td>{{ p[1] }}</td>
+
+<td>{{ p[2] }}</td>
+
+<td>
+<a href="/static/uploads/{{ p[3] }}" target="_blank">
+    View Photo
+</a>
+</td>
+
+<td>
+<a href="/approve-payment/{{ p[0] }}">
+Approve
+</a>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+
+
+
+
+
+
+<input
+type="text"
+id="searchInput"
+placeholder="Search Member..."
+style="
+width:100%;
+padding:15px;
+margin:15px 0;
+border:none;
+border-radius:10px;
+background:#111;
+color:white;
+font-size:16px;
+"
+onkeyup="searchMember()">
+
+
+<table id="memberTable">
+
+<tr>
+<th>Name</th>
+<th>number</th>
+<th>Plan</th>
+<th>Expiry</th>
+<th>plan</th>
+<th>delete</th>
+</tr>
+
+{% for member in members %}
+
+
+<tr>
+   
+
+<td>{{ member[0] }}</td>
+<td>{{ member[1] }}</td>
+<td>{{ member[2] }}</td>
+<td>
+
+{{ member[3] }}
+
+{% if member[3] == "Expired" %}
+<span style="
+background:red;
+color:white;
+padding:5px 10px;
+border-radius:8px;
+margin-left:10px;
+">
+Expired
+</span>
+{% endif %}
+
+</td>
+
+<td>
+Payment Approval Only
+</td>
+
+<td>
+<a href="/delete-user/{{ member[1] }}"
+style="
+background:red;
+color:white;
+padding:8px 15px;
+border-radius:8px;
+text-decoration:none;
+">
+Delete
+</a>
+</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+
+<script>
+
+
+function searchMember() {
+
+    let input =
+    document.getElementById("searchInput")
+    .value.toLowerCase();
+
+    let table =
+    document.getElementById("memberTable");
+
+    let rows =
+    table.getElementsByTagName("tr");
+
+    for(let i = 1; i < rows.length; i++) {
+
+        let text =
+        rows[i].innerText.toLowerCase();
+
+        if(text.includes(input)) {
+            rows[i].style.display = "";
+        }
+        else {
+            rows[i].style.display = "none";
+        }
+
+    }
+
+}
+
+</script>
+
+
+
+
+
+
+
+</body>
+</html>
