@@ -13,7 +13,7 @@ app.secret_key = "elitefitness123"
 # YAHAN APNI OPENROUTER API KEY DAL
 client = OpenAI(
     base_url="https://openrouter.ai/api/v1",
-    api_key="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"
+     api_key=os.environ.get("OPENROUTER_API_KEY")
 )
 
 @app.route("/")
