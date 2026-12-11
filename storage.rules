@@ -1,0 +1,80 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Global default-deny safety net
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isSuperAdmin() {
+      return isSignedIn() && (
+        (request.auth.token.email_verified == true && request.auth.token.email == 'pathanadil2004@gmail.com') ||
+        firestore.exists(/databases/(default)/documents/platformAdmins/$(request.auth.uid))
+      );
+    }
+
+    function isGymAdmin(gymId) {
+      return isSuperAdmin() || (
+        isSignedIn() &&
+        firestore.exists(/databases/(default)/documents/gyms/$(gymId)/staff/$(request.auth.uid)) &&
+        firestore.get(/databases/(default)/documents/gyms/$(gymId)/staff/$(request.auth.uid)).data.active == true &&
+        firestore.get(/databases/(default)/documents/gyms/$(gymId)/staff/$(request.auth.uid)).data.role in ['gym_admin', 'manager']
+      );
+    }
+
+    function isGymStaff(gymId) {
+      return isSuperAdmin() || (
+        isSignedIn() &&
+        firestore.exists(/databases/(default)/documents/gyms/$(gymId)/staff/$(request.auth.uid)) &&
+        firestore.get(/databases/(default)/documents/gyms/$(gymId)/staff/$(request.auth.uid)).data.active == true &&
+        firestore.get(/databases/(default)/documents/gyms/$(gymId)/staff/$(request.auth.uid)).data.role in ['gym_admin', 'manager', 'trainer']
+      );
+    }
+
+    // Tenant-scoped public brand & storefront assets (logos, banners, gallery, trainer photos)
+    match /gyms/{gymId}/public/{fileName} {
+      allow read: if isValidId(gymId);
+      allow write: if isValidId(gymId) &&
+        isGymAdmin(gymId) &&
+        request.resource.size <= 5 * 1024 * 1024 &&
+        request.resource.contentType.matches('image/.*');
+      allow delete: if isValidId(gymId) && isGymAdmin(gymId);
+    }
+
+    // Tenant-scoped private payment screenshots (strictly owning member + gym admin)
+    match /gyms/{gymId}/paymentProofs/{memberUid}/{fileName} {
+      allow read: if isValidId(gymId) && isValidId(memberUid) && isSignedIn() && (
+        request.auth.uid == memberUid || isGymAdmin(gymId)
+      );
+      allow write: if isValidId(gymId) && isValidId(memberUid) && isSignedIn() && (
+        request.auth.uid == memberUid || isGymAdmin(gymId)
+      ) && request.resource.size <= 5 * 1024 * 1024 && request.resource.contentType.matches('image/.*');
+      allow delete: if isValidId(gymId) && isValidId(memberUid) && isGymAdmin(gymId);
+    }
+
+    // Tenant-scoped private member health uploads (strictly owning member only)
+    match /gyms/{gymId}/privateHealth/{memberUid}/{fileName} {
+      allow read, write, delete: if isValidId(gymId) && isValidId(memberUid) &&
+        isSignedIn() && request.auth.uid == memberUid &&
+        (request.resource == null || (request.resource.size <= 5 * 1024 * 1024 && request.resource.contentType.matches('image/.*')));
+    }
+
+    // Tenant-scoped JSON backup exports (strictly gym admin & super admin)
+    match /gyms/{gymId}/backups/{fileName} {
+      allow read, write, delete: if isValidId(gymId) && isGymAdmin(gymId);
+    }
+
+    // Prevent any cross-tenant staff reads on unassigned paths
+    match /gyms/{gymId}/staffOnly/{fileName} {
+      allow read, write, delete: if isValidId(gymId) && isGymStaff(gymId);
+    }
+  }
+}

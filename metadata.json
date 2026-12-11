@@ -1,0 +1,6 @@
+{
+  "name": "Titan Fitness",
+  "description": "Mobile-first multi-gym management SaaS platform with live website builder, member & trainer portals, loyalty systems, QR attendance, and Gemini AI Coach.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
